@@ -64,7 +64,7 @@ p{margin:0 0 1em}
 .nav a,.nav-dd>button,.lang>button{min-height:44px;font:inherit;font-size:14.5px;color:var(--body);background:none;border:0;padding:9px 12px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .nav a:hover,.nav-dd>button:hover,.lang>button:hover{color:var(--text);background:rgba(127,140,180,.14)}
 .nav-dd,.lang{position:relative}
-.dd-panel{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:270px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);box-shadow:var(--shadow);padding:8px;display:none;z-index:40}
+.dd-panel{position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:270px;background:var(--bg-2);border:1px solid var(--line-hi);border-radius:var(--r-sm);box-shadow:0 18px 50px rgba(0,0,0,.55);padding:8px;display:none;z-index:40}
 .lang .dd-panel{inset-inline-start:auto;inset-inline-end:0;min-width:190px;max-height:70vh;overflow:auto}
 [aria-expanded="true"]+.dd-panel{display:block}
 .dd-panel a{display:flex;align-items:center;min-height:44px;gap:10px;padding:9px 12px;border-radius:9px;color:var(--body);text-decoration:none;font-size:14.5px}

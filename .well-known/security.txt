@@ -1,4 +1,4 @@
 Contact: https://t.me/NatalProfileSupport
-Expires: 2027-12-09T00:00:00Z
+Expires: 2027-12-10T00:00:00Z
 Preferred-Languages: ru, en
 Canonical: https://natalprofile.com/.well-known/security.txt
