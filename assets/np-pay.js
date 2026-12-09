@@ -139,6 +139,11 @@
     var code = (new URLSearchParams(window.location.search).get('c') || '').replace(/[^a-zA-Z0-9_-]/g, '');
     var title = paid.querySelector('h1'), text = paid.querySelector('.paid-text'), tries = 0;
     function show(h, p) { title.textContent = h; text.textContent = p; }
+    /* The "Download PDF" button is on the page from the start (greyed, with a spinner) so the buyer sees where the
+       report will appear; it becomes clickable when the PDF is ready and is removed for every other outcome. */
+    var pdf = paid.querySelector('.paid-pdf');
+    pdf.addEventListener('click', function (e) { if (pdf.classList.contains('is-wait')) e.preventDefault(); });
+    function pdfOff() { pdf.hidden = true; }
     function what(d) {
       /* say plainly what the money was for: the bank notice shows only the shop name */
       var el = paid.querySelector('.paid-what');
@@ -155,23 +160,26 @@
           if (d.status === 'paid') what(d);
           if (d.status === 'paid' && d.report === 'ready' && d.download) {
             show(P.readyH, P.readyP);
-            var a = paid.querySelector('.paid-pdf'); a.href = api + d.download; a.hidden = false;
+            pdf.href = api + d.download; pdf.hidden = false;
+            pdf.classList.remove('is-wait'); pdf.removeAttribute('aria-disabled');
+            document.title = '✅ ' + P.readyH;
+            try { pdf.scrollIntoView({ block: 'center', behavior: 'smooth' }); pdf.focus({ preventScroll: true }); } catch (e) {}
           } else if (d.status === 'paid' && d.report === 'generating') {
             show(P.genH, P.genP);
             setTimeout(check, 5000);           /* a report takes a few minutes: keep waiting */
-          } else if (d.status === 'paid' && d.report === 'failed') { show(P.failH, P.failP); }
-          else if (d.status === 'paid' && d.report === 'expired') { show(P.expH, P.expP); }
+          } else if (d.status === 'paid' && d.report === 'failed') { pdfOff(); show(P.failH, P.failP); }
+          else if (d.status === 'paid' && d.report === 'expired') { pdfOff(); show(P.expH, P.expP); }
           else if (d.status === 'paid' && d.link) {
-            show(P.paidH, P.paidP);
+            pdfOff(); show(P.paidH, P.paidP);
             var link = paid.querySelector('.paid-link'); link.href = d.link; link.hidden = false;
             paid.querySelector('.paid-keep').hidden = false;
-          } else if (d.status === 'canceled') { show(P.cancelH, P.cancelP); paid.querySelector('.paid-back').hidden = false; }
-          else if (d.status === 'unknown' || d.status === 'mismatch') { show(P.unknownH, P.unknownP); }
+          } else if (d.status === 'canceled') { pdfOff(); show(P.cancelH, P.cancelP); paid.querySelector('.paid-back').hidden = false; }
+          else if (d.status === 'unknown' || d.status === 'mismatch') { pdfOff(); show(P.unknownH, P.unknownP); }
           else if (tries < 40) { setTimeout(check, 3000); }
           else { show(P.slowH, P.slowP); }
         })
         .catch(function () { if (tries < 200) setTimeout(check, 5000); else show(P.slowH, P.slowP); });
     }
-    if (code) check(); else show(P.unknownH, P.unknownP);
+    if (code) check(); else { pdfOff(); show(P.unknownH, P.unknownP); }
   }
 })();

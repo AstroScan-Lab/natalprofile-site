@@ -590,6 +590,13 @@ html{overflow-x:clip}.hero-art{overflow:clip;overflow-clip-margin:40px}
 .paid{max-width:720px;padding:70px 0 40px}
 .paid h1{margin-bottom:18px}
 .paid .btn{margin:14px 0 6px}
+.paid-pdf{display:inline-flex;align-items:center;gap:10px}
+.paid-pdf[hidden]{display:none}
+.paid-pdf.is-wait{opacity:.55;cursor:wait;pointer-events:none}
+.paid-spin{display:none;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:paidspin .9s linear infinite}
+.paid-pdf.is-wait .paid-spin{display:inline-block}
+@keyframes paidspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.paid-spin{animation-duration:3s}}
 .paid-keep{font-size:15px;color:var(--body);max-width:560px}
 .aside-card .pay-box .btn{margin-top:0}
 .pay-mail{display:block;margin:0 0 10px}
